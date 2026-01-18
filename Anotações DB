@@ -1,0 +1,188 @@
+Tipos de banco de dados:
+    relacionais/ SQL
+    não relacionais/ NoSQL (Not OnlySQL)
+    orientado a objeyos
+    hierárquicos
+
+SGBD:
+    conjunto de ferramentas e recursos para criar, manipular os dados, consultar e administrar os banco de dados.
+
+        funcionalidades básicas:
+            c => create
+            r => read
+            u => update
+            d = > delete
+
+Estrutura de DB Relacional:
+    tabelas => todo DB é formado por tabelas
+    colunas => onde se coloca as definições dos dados
+    linhas/ tuplas/ registro => dado/ informações armazenados
+    chaves primárias => identificadores únicos/ registro das tabelas
+    chaves estrangeiras => sianlizão um relacionamento entre as informações das tabelas
+
+Transações ACID: 
+    conjunto de propriedades que garante que as operações sejam seguras e confiáveis 
+        a => atomicidade, garante que todas as operações sejam executadas com sucesso, caso contrário, nem seja realizada
+        c => consistência, garante que um dado seja sempre consistênte, de acordo com as tabelas
+        i => isolamento, cada transação é realizada de forma isolada
+        d => durabilidade, uma vez que a transação é comfirmada, ela vira permanente
+
+SQL (structured query languagem ):
+    linguagem de consulta padronizada, permite a realização de consultas e comandos
+
+        organização:
+            DQL: linguagem de consulta de dados => SELECT
+            DML: linguagem de manipulação de dados => INSERT, UPDATE e DELETE
+            DDL: linguagem de definição de dados => CREATE, ALTER e DROP
+            DCL: linguagem de controle de dados => GRANT e REVOKE
+            DTL: linguagem de transação de dados => BEGIN, COMMIT e ROLLBACK
+    
+        nomenclatura: 
+            os nomes devem começar com uma letra ou caractere sublinhado
+            os nomes podem conter letras, números e caracteres sublinhados
+            sensibilidade a maiúsculas e minúsculas
+
+Modelagem de DB:
+    modelo entidade-relacionamento (MER) é apresentado através de diagramas chamados entidade-relacionamento (DER)
+    
+        MER => representa a estrutura geral do DB, descreve as entidades, seus atributos/ informações e seus relacionamentos
+        DER => representação gráfica, usa alguns símbolos e convenções para mostar as entidades, atributos e relacionamentos
+
+            entidades => nomeadas com substantivos concretis ou abstratos que representam de forma clara sua função dentro do domínio
+            atributos => características/ propriedades das entidades, descrevem informações específicas sobre uma entidade
+            relacionamentos => representam as associações entre entidades
+            cardinalidade => forma como as entidades se relacionam entre si
+                1:1 => um para um
+                1:n ou 1:* => um para muitos
+                n:n ou *:* => muitos para muitos
+                0:n ou 0:n => zero para muitos (relacionamento não obrigatório)
+
+                sites para criar diagramas: 
+                    quickyDBD
+                    creately
+
+Tipo de dados:
+    integer => inteiro
+    decimal/ numeric => decimal/ numérico
+    character/ varchar => caractere/ varchar
+    date/ time => data/ hora
+    boolean => booleano
+    text => texto longo
+
+Comando:
+    CREATE TABLE
+        restrições de valor:
+            NOT NULL, garante que uma coluna não tenha um valor nulo
+            UNIQUE, define um dado único
+            DEFAULT, define um valor padrão para uma coluna
+        chaves primároas e estrangeiras
+        auto incremento
+
+        ISERT INTO coluna (atributo, atributo) VALUES (1, 2)
+            adiciona um alinha na coluna
+
+        SELECT: 
+            SELECT lista_colunas
+            FROM tabela
+            onde * retorna todos as colunas
+
+        SELECT com WHERE:
+            SELECT lista_colunas
+            FROM tabela
+            WHERE condição
+
+        ALTER TABLE usuarios RENAME usuarios_nova:
+            alterar nome da coluna
+
+        ALTER TABLE usuarios MODIFY COLUMN id INT AUTO_INCREMENT, ADD PRIMARY KEY (id);
+            criar chave primária
+
+        ALTER TABLE reservas ADD CONSTRAINT fk_reservas_destinos FOREIGN key (id_destino) REFERENCES reservas (id):
+            criar chave estrangeira
+
+
+Operadores:
+    = => igualdade
+    <> ou ! => desigualdade
+    > => maior que
+    < => menor que
+    >= => maior ou igual que
+    <= => menor ou igual que
+    LIKE => comparação de padrões
+    IN => pertence a uma lista de valores 
+    BETWEEN => dentro de um intervalo
+    AND => e lógico
+    OR => ou lógico
+    
+Restrições de chave estrangeira:
+    ON DELETE => especifica o que aconetece com os registros dependentes quando o registro pai é excluido
+    ON UPDATE => define o comportamento dos resgistro dependentes quando o registro pai é atualizado
+    CASCATE => replica a alteração do pai nos filhos
+    SET NULL => chaves etsrangeiras podem ter valores nulos
+    SET DEFAULT => regsito para os registros que ficaram sem pai
+
+
+Normalização de dados:
+    processo no qual se organiza e estrutura um DB relacional de forma a eliminar redundâncias e anomalias, garantindo a consistência e integridade dos dados.
+
+        formas normais:
+            1 FN atomicidade de dados:
+                estabelece que cada valor deve ser único/ indivisível, nenhum campo deve conter múltiplos valores ou listas, colunas são desmembradas e viram atributos
+            2 FN: 
+                estabelece que uma tabela deve estar na 1 FN, garante que todos os atributos não chaves dependam totalmente da chave primária
+            3 FN: 
+                deve estar na 2 FN, nenhuma coluna pode depender de um atributo além da chave primária
+
+
+Junções:
+    join:
+        são usadas no sql para combinar dados de duas ou mais tabelas relacionais em uma única consulta
+
+        tipos: 
+            INNER JOIN => retorna apenas as linhas que têm correspondência em ambas as tabelas envolvidas na junção
+                SELECT * FROM tabela 1 INNER JOIN tabela 2 ON tabela1.coluna = tabela2.coluna
+            LEFT JOIN  => retorna as linhas da tabela à esquerda da junção, e as linhas correspondentes à direita
+                SELECT * FROM tabela1 LEFT JOIN tabela2 ON tabela1.coluna = tabela2.coluna
+            RIGHT JOIN  => retorna as linhas da tabela à direita da junção, e as linhas correspondentes à esquerda
+                SELECT * FROM tabela1 RIGHT JOIN tabela2 ON tabela1.coluna = tabela2.coluna
+            FULL JOIN => retorna todas as linhas de ambas as tabelas envolvidas na junção, combinando-as com base em uma condição de igualdade
+                SELECT * FROM tabela1 FULL JOIN tabela2 ON tabela1.coluna = tabela2.coluna
+
+Subconsultas: 
+    permitem realizar uma consulta a partir de uma consulta, podendo ser usada em várias partes de uma consulta
+        SELECT * FROM destinos WHERE id NOT IN (SELECT id_destino FROM reservas)
+        SELECT nome, (SELECT COUNT(*) FROM reservas WHERE id_usuario = id_usuario) AS total_reserva FROM usuarios => criar nova tabela de uma dado que precise usar
+
+Funções agregadas:
+    COUNT => conta o número de registros
+        SELECT COUNT(*) as total_usuarios FROM usuarios;
+    SUM => soma os valores dfe uma coluna numérica
+    AVG => calcula a média dos valores de uma coluna numérica
+    MIN => retorna o valor mínimo de uma coluna
+    MAX => retorna o valor máximo de uma coluna
+        SELECT MAX(TIMESTAMPDIFF(YEAR, data_nascimento, CURRENT_DATE())) as maior_idade FROM usuarios
+
+Agrupamento de resultados:
+    SELECT, FROM e GROUP BY
+        SELECT COUNT(*), id FROM reservas GROUP BY id_destino;
+
+Ordenação de resultados:
+    SELECT, FROM e ORDER BY
+        SELECT COUNT(*) AS qtd_reservas, id_destino FROM reservas GROUP BY id_destino ORDER BY qtd_reservas;
+        SELECT COUNT(*) AS qtd_reservas, id_destino FROM reservas GROUP BY id_destino ORDER BY qtd_reservas, id DESC; => decrescente
+
+Análise de plano de execução:
+    EXPLAIN, SELECT e FROM
+        EXPLAIN SELECT * FROM usuarios WHERE email = 'agatha@agatha.com';
+            permite examinar as opereções realizadas, as tabelas acessadas, os índices utilizados, etc.
+                select_type => 'SIMPLE', 'SUBQUERY', 'JOIN', table
+                type => 'ALL', 'INDEX', etc
+                possible_keys => os índices possíveis que podem ser utilizados na operação
+                key: o índice utilizado na operação, se aplicável
+                key_len => o comprimento do índice utilizado
+                ref => as colunas/ constantes usadas para acessar o índice, rows
+
+Índices de busca:
+    fundamentais para melhorar o desempenho daas consultas e otimizar a recuperação de informações
+        CREATE INDEX idx_nome ON coluna (atributo); 
+

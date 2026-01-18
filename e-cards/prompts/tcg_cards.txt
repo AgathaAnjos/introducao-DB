@@ -1,0 +1,28 @@
+[ação]
+create a script a to create a table in postgresql
+
+[contexto]
+the firts table is a table to save a pokemon tcg cards
+the second table is a table to save a collections set
+
+connect to tables with FORENG KEY
+
+[informções]
+the first table: tbl_cards
+- hp
+- name
+- type
+- stage
+- info
+- attack
+- damage
+- weak
+- resis.
+- retreat
+- cardNumberInCollection
+
+the second table: tbl_collections
+- id
+- collectionSetname
+- release Date
+- totalCardsInCollection
